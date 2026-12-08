@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Link shortener</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>Link shortener</h1>
+                <p class="sub">Short links and the clicks on them.</p>
+            </div>
+            <button id="logout" type="button" hidden>Log out</button>
+        </header>
+
+        <p id="message" class="message" hidden></p>
+
+        <section id="auth">
+            <form id="signup-form">
+                <h2>Sign up</h2>
+                <label>Username <input name="username" autocomplete="username" required></label>
+                <label>Password <input name="password" type="password" autocomplete="new-password" required></label>
+                <button type="submit">Create account</button>
+            </form>
+            <form id="signin-form">
+                <h2>Sign in</h2>
+                <label>Username <input name="username" autocomplete="username" required></label>
+                <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+                <button type="submit">Sign in</button>
+            </form>
+        </section>
+
+        <section id="app" hidden>
+            <form id="link-form" class="create">
+                <h2>New link</h2>
+                <label>URL <input name="url" type="url" placeholder="https://example.com" required></label>
+                <label>Title <input name="title" placeholder="optional"></label>
+                <label>Custom code <input name="code" placeholder="optional"></label>
+                <button type="submit">Shorten</button>
+            </form>
+
+            <div class="stats" id="stats"></div>
+            <div class="days" id="days"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Short</th>
+                        <th>Original</th>
+                        <th>Clicks</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="links"></tbody>
+            </table>
+
+            <section id="detail" hidden>
+                <div class="detail-head">
+                    <h2 id="detail-title">Activity</h2>
+                    <button id="refresh-activity" type="button" class="ghost">Refresh</button>
+                </div>
+                <ul id="click-list"></ul>
+            </section>
+        </section>
+    </main>
+    <script src="/dashboard.js"></script>
+</body>
+</html>
