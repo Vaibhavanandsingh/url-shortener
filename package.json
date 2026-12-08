@@ -4,8 +4,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "start": "bun index.ts",
-    "dev": "bun --watch index.ts",
+    "start": "bun build index.ts --target node --packages=external --outfile dist/server.js && node dist/server.js",
+    "dev": "bun build index.ts --target node --packages=external --outfile dist/server.js && node dist/server.js",
     "contract:emit": "prisma contract emit",
     "db:plan": "prisma migration plan --name init",
     "db:migrate": "prisma db migrate"

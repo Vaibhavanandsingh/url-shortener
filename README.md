@@ -43,6 +43,8 @@ bun run dev
 
 Open http://localhost:3000
 
+The same port also accepts https. Chat apps such as WhatsApp turn `http://localhost:3000/abc` into `https://localhost:3000/abc`. The first time Brave opens the https link it may ask you to trust the local certificate.
+
 ## API
 
 | Method | Path | Auth | What it does |
