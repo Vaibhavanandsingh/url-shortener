@@ -1,0 +1,39 @@
+// prisma 8 reads this file as the contract
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  links     Link[]
+}
+
+model Link {
+  id        Int      @id @default(autoincrement())
+  code      String   @unique
+  url       String
+  title     String?
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  clicks    Click[]
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Click {
+  id        Int      @id @default(autoincrement())
+  linkId    Int
+  link      Link     @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  referrer  String?
+  userAgent String?
+  ip        String?
+  clickedAt DateTime @default(now())
+
+  @@index([linkId, clickedAt])
+}
