@@ -1,0 +1,32 @@
+{
+  "name": "url-shortener",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun index.ts",
+    "dev": "bun --watch index.ts",
+    "contract:emit": "prisma contract emit",
+    "db:plan": "prisma migration plan --name init",
+    "db:migrate": "prisma db migrate"
+  },
+  "devDependencies": {
+    "@types/bcrypt": "^6.0.0",
+    "@types/bun": "latest",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/pg": "^8.16.0",
+    "prisma": "8.0.0-rc.40",
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.3",
+    "temporal-polyfill": "1.0.9",
+    "zod": "^4.1.13"
+  }
+}
